@@ -37,7 +37,7 @@ from analyzer import creator_filter, virality_engine
 from generators import doc_generator, pulse_formatter
 from scrapers import rss_collector, seen_store
 from services import youtube_trends
-from services.telegram_notifier import TelegramError, TelegramNotifier
+from services.telegram_notifier import MEDIA_PREFIX, TelegramError, TelegramNotifier
 
 log = logging.getLogger("aravindnews24")
 
@@ -514,6 +514,33 @@ def handle_command(text: str, chat_id: str, notifier: TelegramNotifier) -> None:
         notifier.send_error(f"Command {command}", exc)
 
 
+URL_RE = re.compile(r"https?://\S+", re.IGNORECASE)
+
+
+def acknowledge_submission(text: str, chat_id: str, notifier: TelegramNotifier) -> None:
+    """Confirm that a photo and/or news link was received. Never raises.
+
+    This bot only reads and reports; it does not publish. The reply says so, so an
+    acknowledgement is never mistaken for "posted to Instagram".
+    """
+    caption = text[len(MEDIA_PREFIX):] if text.startswith(MEDIA_PREFIX) else text
+    has_media = text.startswith(MEDIA_PREFIX)
+    has_link = bool(URL_RE.search(caption))
+    got = " + ".join(p for p, ok in (("photo/file", has_media), ("news link", has_link)) if ok)
+    if has_media and not has_link:
+        got += " (no link in the caption)"
+    now = datetime.now(config.IST).strftime("%I:%M %p IST")
+    try:
+        notifier.send_message(
+            f"✅ <b>Received at {now}:</b> {got or 'your message'}.\n"
+            "ℹ️ This bot only confirms receipt. Publishing to Instagram is done by the "
+            "poster workflow on its next run.",
+            chat_id=chat_id,
+        )
+    except Exception:
+        log.exception("Could not send acknowledgement")
+
+
 def run_listener(runtime_seconds: int | None = None) -> int:
     """Poll Telegram for commands until the time budget expires."""
     notifier = TelegramNotifier()
@@ -522,6 +549,9 @@ def run_listener(runtime_seconds: int | None = None) -> int:
     for text, chat_id, _ in notifier.iter_commands(runtime_seconds, offset=offset):
         if text.startswith("/"):
             handle_command(text, chat_id, notifier)
+            handled += 1
+        elif text.startswith(MEDIA_PREFIX) or URL_RE.search(text):
+            acknowledge_submission(text, chat_id, notifier)
             handled += 1
     log.info("Listener finished — %d command(s) handled", handled)
     return handled

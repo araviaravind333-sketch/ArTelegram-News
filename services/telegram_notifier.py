@@ -23,6 +23,9 @@ import config
 
 log = logging.getLogger(__name__)
 
+# Prefix on the text yielded for a photo/video/file message (see iter_commands).
+MEDIA_PREFIX = "[media] "
+
 API_ROOT = "https://api.telegram.org/bot{token}/{method}"
 MESSAGE_LIMIT = 4096
 #: Attempts per Bot API call, and the pause before each retry.
@@ -259,6 +262,15 @@ class TelegramNotifier:
                 )
                 text = (message.get("text") or "").strip()
                 chat = str((message.get("chat") or {}).get("id", ""))
+                # A photo/video/file carries its words in "caption", not "text", so it used to be dropped
+                # silently. Surface it with a marker so the listener can at least acknowledge it.
+                if not text and chat and any(
+                    k in message for k in ("photo", "video", "document", "animation")
+                ):
+                    caption = (message.get("caption") or "").strip()
+                    log.info("Media received from %s: %s", chat, caption[:80])
+                    yield MEDIA_PREFIX + caption, chat, update["update_id"]
+                    continue
                 if text and chat:
                     log.info("Command received from %s: %s", chat, text)
                     yield text, chat, update["update_id"]
