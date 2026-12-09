@@ -1,5 +1,65 @@
 {
   "reels": {
+    "18147377587715013": {
+      "media_id": "18147377587715013",
+      "permalink": "https://www.instagram.com/reel/Dgur2JZhw57/",
+      "posted_at": "2026-12-09T13:27:55+00:00",
+      "hook_type": "Breaking-news hook",
+      "topic": "India News",
+      "views": 90.0,
+      "reach": 77.0,
+      "share_rate": 0.0,
+      "save_rate": 0.0,
+      "comment_rate": 0.0,
+      "engagement_rate": 0.0,
+      "view_through": 1.17,
+      "avg_watch_seconds": 2.58
+    },
+    "18099980828662298": {
+      "media_id": "18099980828662298",
+      "permalink": "https://www.instagram.com/reel/Dgt_bS1T3x9/",
+      "posted_at": "2026-12-09T06:59:54+00:00",
+      "hook_type": "Shock/curiosity hook",
+      "topic": "Technology News",
+      "views": 189.0,
+      "reach": 144.0,
+      "share_rate": 0.0,
+      "save_rate": 0.0,
+      "comment_rate": 0.0,
+      "engagement_rate": 0.0,
+      "view_through": 1.31,
+      "avg_watch_seconds": 3.98
+    },
+    "17921270514496193": {
+      "media_id": "17921270514496193",
+      "permalink": "https://www.instagram.com/reel/DgtZQuHhwW7/",
+      "posted_at": "2026-12-09T01:26:25+00:00",
+      "hook_type": "Plain statement hook",
+      "topic": "India News",
+      "views": 181.0,
+      "reach": 119.0,
+      "share_rate": 0.0,
+      "save_rate": 0.0,
+      "comment_rate": 0.0,
+      "engagement_rate": 5.52,
+      "view_through": 1.52,
+      "avg_watch_seconds": 4.06
+    },
+    "18422633605083370": {
+      "media_id": "18422633605083370",
+      "permalink": "https://www.instagram.com/reel/DgsYyqszFXe/",
+      "posted_at": "2026-12-08T16:03:03+00:00",
+      "hook_type": "Opinion/debate hook",
+      "topic": "India News",
+      "views": 61.0,
+      "reach": 49.0,
+      "share_rate": 0.0,
+      "save_rate": 0.0,
+      "comment_rate": 0.0,
+      "engagement_rate": 0.0,
+      "view_through": 1.24,
+      "avg_watch_seconds": 2.26
+    },
     "18473860360143447": {
       "media_id": "18473860360143447",
       "permalink": "https://www.instagram.com/reel/DgrETfnMLM6/",
@@ -2939,84 +2999,24 @@
       "engagement_rate": 0.0,
       "view_through": 1.15,
       "avg_watch_seconds": 1.88
-    },
-    "18345455458259361": {
-      "media_id": "18345455458259361",
-      "permalink": "https://www.instagram.com/reel/Df0uwvQCux5/",
-      "posted_at": "2026-11-17T01:17:34+00:00",
-      "hook_type": "Stat/number hook",
-      "topic": "India News",
-      "views": 220.0,
-      "reach": 191.0,
-      "share_rate": 0.0,
-      "save_rate": 0.0,
-      "comment_rate": 0.0,
-      "engagement_rate": 0.0,
-      "view_through": 1.15,
-      "avg_watch_seconds": 2.57
-    },
-    "18030860237870836": {
-      "media_id": "18030860237870836",
-      "permalink": "https://www.instagram.com/reel/Df0hGaKFuXN/",
-      "posted_at": "2026-11-16T23:17:50+00:00",
-      "hook_type": "Question hook",
-      "topic": "India News",
-      "views": 132.0,
-      "reach": 116.0,
-      "share_rate": 0.0,
-      "save_rate": 0.0,
-      "comment_rate": 0.0,
-      "engagement_rate": 0.0,
-      "view_through": 1.14,
-      "avg_watch_seconds": 1.58
-    },
-    "17978424624148981": {
-      "media_id": "17978424624148981",
-      "permalink": "https://www.instagram.com/reel/Df0d0q-AgnE/",
-      "posted_at": "2026-11-16T22:49:22+00:00",
-      "hook_type": "Plain statement hook",
-      "topic": "India News",
-      "views": 148.0,
-      "reach": 124.0,
-      "share_rate": 0.0,
-      "save_rate": 0.0,
-      "comment_rate": 0.0,
-      "engagement_rate": 6.76,
-      "view_through": 1.19,
-      "avg_watch_seconds": 2.81
-    },
-    "18087147464704191": {
-      "media_id": "18087147464704191",
-      "permalink": "https://www.instagram.com/reel/Df0VlNVHCay/",
-      "posted_at": "2026-11-16T21:37:32+00:00",
-      "hook_type": "Plain statement hook",
-      "topic": "Technology News",
-      "views": 106.0,
-      "reach": 89.0,
-      "share_rate": 0.0,
-      "save_rate": 0.0,
-      "comment_rate": 0.0,
-      "engagement_rate": 0.0,
-      "view_through": 1.19,
-      "avg_watch_seconds": 2.37
     }
   },
   "benchmarks": {
-    "views": 121.0,
+    "views": 120.0,
     "share_rate": 0.0,
     "save_rate": 0.0,
     "comment_rate": 0.0,
     "engagement_rate": 0.0,
-    "view_through": 1.24,
-    "sample_size": 31
+    "view_through": 1.25,
+    "sample_size": 30
   },
   "category_performance": {
+    "India News": 128.0,
+    "Technology News": 130.0,
     "World News": 145.0,
-    "India News": 129.0,
     "Current Affairs": 116.0,
     "Unreported News": 63.0,
-    "Technology News": 127.0,
     "Business News": 127.0
   },
-  "updated_at": "2026-12-08T15:48:46.311676+00:00"
+  "updated_at": "2026-12-09T18:16:55.723904+00:00"
 }
